@@ -10,10 +10,9 @@ public class MainManager : MonoBehaviour
     public Brick BrickPrefab;
     public int LineCount = 6;
     public Rigidbody Ball;
-
+    public MainUIHandler MainUIHandler;
     public Text ScoreText;
     public GameObject GameOverText;
-
     private bool m_Started = false;
     private int m_Points;
 
@@ -57,6 +56,8 @@ public class MainManager : MonoBehaviour
                 brick.onDestroyed.AddListener(AddPoint);
             }
         }
+        MainUIHandler.UpdateScoreText(m_Points);
+        MainUIHandler.UpdateBestScoreText();
     }
 
     private void Update()
@@ -86,12 +87,14 @@ public class MainManager : MonoBehaviour
     void AddPoint(int point)
     {
         m_Points += point;
-        ScoreText.text = $"Score : {m_Points}";
+        MainUIHandler.UpdateScoreText(m_Points);
     }
 
     public void GameOver()
     {
         m_GameOver = true;
         GameOverText.SetActive(true);
+        GameManager.Instance.TrySetNewHighScore(m_Points);
+        MainUIHandler.UpdateBestScoreText();
     }
 }
